@@ -2,8 +2,8 @@
 
 // version
 1 VERSIONINFO
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -20,12 +20,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Mike Fowler"
             VALUE "FileDescription", "Windows Audio Output Duplicator"
-            VALUE "FileVersion", "1.0.0.0"
+            VALUE "FileVersion", "1.0.0.1"
             VALUE "InternalName", "dupaudio.exe"
             VALUE "LegalCopyright", "Copyright (C) 2026 Mike Fowler"
             VALUE "OriginalFilename", "dupaudio.exe"
             VALUE "ProductName", "DupAudio"
-            VALUE "ProductVersion", "1.0.0.0"
+            VALUE "ProductVersion", "1.0.0.1"
         END
     END
     BLOCK "VarFileInfo"
