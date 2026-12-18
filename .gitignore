@@ -40,6 +40,7 @@
 
 # Scripts
 *.bat
+!build.bat
 
 # Build directories
 [Bb]uild/
