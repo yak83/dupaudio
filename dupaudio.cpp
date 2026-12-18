@@ -164,7 +164,9 @@ static bool g_logToConsole = false;     // set by command-line flag "dupaudio --
 static HANDLE g_pipeStop = nullptr;     // manual-reset: tells the audio threads to stop
 static HANDLE g_quitEvent = nullptr;    // named: set by "dupaudio --stop" to exit the app
 
-static void Log(const wchar_t* fmt, ...)
+#define Log(fmt, ...) WriteLog(__FUNCTIONW__, fmt, __VA_ARGS__)
+static void WriteLog(const wchar_t* func, const wchar_t* fmt, ...)
+//static void Log(const wchar_t* fmt, ...)
 {
   wchar_t msg[1024];
   va_list ap;
@@ -176,7 +178,7 @@ static void Log(const wchar_t* fmt, ...)
   SYSTEMTIME st;
   GetLocalTime(&st);
   wchar_t line[1200];
-  _snwprintf_s(line, _countof(line), _TRUNCATE, L"%04u-%02u-%02u %02u:%02u:%02u  %ls\n", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond, msg);
+  _snwprintf_s(line, _countof(line), _TRUNCATE, L"%04u-%02u-%02u %02u:%02u:%02u %ls() %ls\n", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond, func, msg);
 
   // grab log file mutex
   std::lock_guard<std::mutex> lock(g_logMutex);
@@ -209,8 +211,8 @@ static void Log(const wchar_t* fmt, ...)
 }
 
 // default log line formatting of hError results
-#define FormatHrText(w,h) HrText(w, h, WIDEN(__FILE__), WIDEN(S2(__LINE__)), __FUNCTIONW__)
-static std::wstring HrText(const wchar_t* what, HRESULT hr, wchar_t* file, wchar_t* line, wchar_t* func)
+#define FormatHrText(w,h) HrText(w, h, WIDEN(__FILEW__), WIDEN(S2(__LINE__)), __FUNCTIONW__)
+static std::wstring HrText(const wchar_t* what, HRESULT hr, const wchar_t* file, const wchar_t* line, const wchar_t* func)
 {
   wchar_t buf[160];
   const wchar_t* hint = L"";
@@ -1275,7 +1277,7 @@ static void SetStartWithWindows(bool on)
 }
 
 // NotifyIcon tray icon, using the app icon (two speakers back to back) from the exe's resources.
-static const int kAppIconId = 1;    // from dupaudio.rc
+static const int kAppIconId = 2;    // from dupaudio.rc
 
 static HICON LoadAppIcon(HINSTANCE inst, int size)
 {
